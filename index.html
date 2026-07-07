@@ -4,8 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>✦ Coming Soon</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+
+    <!-- ===== FONTS ===== -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+
+    <!-- ===== LUCIDE ICON ===== -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <style>
+        /* ================================================================
+           RESET & BASE
+           ================================================================ */
         *{margin:0;padding:0;box-sizing:border-box}
         body{
             background:#050810;font-family:'Inter',sans-serif;
@@ -25,11 +34,17 @@
         .orb-3{width:180px;height:180px;top:45%;left:55%;background:rgba(251,191,36,.04);animation-delay:-12s}
         @keyframes orbF{0%{transform:translate(0,0) scale(1)}33%{transform:translate(25px,-18px) scale(1.08)}66%{transform:translate(-18px,25px) scale(.92)}100%{transform:translate(8px,-8px) scale(1.04)}}
 
+        /* ================================================================
+           SALJU
+           ================================================================ */
         .snow-layer{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
         .snowflake{position:absolute;top:-15px;border-radius:50%;opacity:0;animation:snowF linear infinite;transition:left .8s ease-out}
         @keyframes snowF{0%{opacity:0;transform:translateY(0) translateX(0) rotate(0deg) scale(.5)}10%{opacity:var(--po,.55)}85%{opacity:var(--po,.55)}100%{opacity:0;transform:translateY(calc(100dvh + 30px)) translateX(var(--dr)) rotate(var(--sp)) scale(var(--es,.3))}}
 
-        .main{position:relative;z-index:2;text-align:center;width:100%;max-width:400px;padding:0 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1}
+        /* ================================================================
+           COUNTDOWN MODE
+           ================================================================ */
+        #countdownMode{display:flex;position:relative;z-index:2;text-align:center;width:100%;max-width:400px;padding:0 20px;flex-direction:column;align-items:center;justify-content:center;flex:1}
         @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
         .candle-stage{position:relative;height:85px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:1.2rem;cursor:pointer;opacity:0;animation:rise 1.2s ease forwards .3s;-webkit-tap-highlight-color:transparent;touch-action:none}
@@ -96,6 +111,14 @@
         @keyframes hb{0%,100%{transform:scale(1);opacity:.88}15%{transform:scale(1.035);opacity:1}30%{transform:scale(1);opacity:.88}45%{transform:scale(1.02);opacity:.96}60%{transform:scale(1);opacity:.88}}
         .coming-soon .sub{font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-top:.5rem;font-weight:300;transition:all .5s ease}
 
+        .hidden-msg{height:20px;overflow:hidden;opacity:0;transition:opacity .6s ease;margin-top:.4rem}
+        .hidden-msg.show{opacity:1}
+        .hidden-msg span{font-size:.7rem;font-weight:300;letter-spacing:.06em;display:block;background:linear-gradient(90deg,#22d3ee,#f472b6,#fbbf24,#34d399);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:msgGrad 4s ease-in-out infinite}
+        @keyframes msgGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+        .date-hint{font-size:.6rem;letter-spacing:.3em;color:rgba(255,255,255,.18);margin-top:.5rem;font-family:'Space Grotesk',sans-serif;font-weight:400;opacity:0;animation:rise 1s ease forwards 1.2s;transition:color .4s ease}
+        .date-hint.glow{color:rgba(255,255,255,.45);text-shadow:0 0 8px rgba(255,255,255,.1)}
+
         .toast-area{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:20}
         .toast{
             position:absolute;left:50%;transform:translateX(-50%) translateY(-20px) scale(.9);
@@ -128,13 +151,6 @@
         .toast[data-type="minutes"] .toast-msg{color:rgba(52,211,153,.8)}
         .toast[data-type="seconds"] .toast-msg{color:rgba(251,191,36,.8)}
 
-        .hidden-msg{height:20px;overflow:hidden;opacity:0;transition:opacity .6s ease;margin-top:.4rem}
-        .hidden-msg.show{opacity:1}
-        .hidden-msg span{font-size:.7rem;font-weight:300;letter-spacing:.06em;display:block;background:linear-gradient(90deg,#22d3ee,#f472b6,#fbbf24,#34d399);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:msgGrad 4s ease-in-out infinite}
-        @keyframes msgGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-        .date-hint{font-size:.6rem;letter-spacing:.3em;color:rgba(255,255,255,.18);margin-top:.5rem;font-family:'Space Grotesk',sans-serif;font-weight:400;opacity:0;animation:rise 1s ease forwards 1.2s;transition:color .4s ease}
-        .date-hint.glow{color:rgba(255,255,255,.45);text-shadow:0 0 8px rgba(255,255,255,.1)}
-
         .bottom-line{position:relative;z-index:2;width:100%;max-width:400px;padding:0 20px 16px;opacity:0;animation:rise 1s ease forwards 1.4s}
         .divider-row{display:flex;align-items:center;gap:.8rem}
         .divider-row .ln{flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,255,255,.06),transparent)}
@@ -144,6 +160,34 @@
 
         .spark{position:fixed;pointer-events:none;border-radius:50%;z-index:10;animation:spk .7s ease-out forwards}
         @keyframes spk{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--sx),var(--sy)) scale(0);opacity:0}}
+
+        /* ================================================================
+           CELEBRATION MODE
+           ================================================================ */
+        #celebrationMode{display:none;position:relative;z-index:2;text-align:center;max-width:440px;width:100%;padding:0 20px;flex-direction:column;align-items:center;justify-content:center;min-height:100dvh}
+        #celebrationMode.active{display:flex;animation:fadeIn 1.4s ease forwards;opacity:0}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(25px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+        .date-badge{display:inline-block;font-family:'Space Grotesk',sans-serif;font-size:0.7rem;letter-spacing:0.25em;color:#7c5a8a;background:rgba(168,85,247,0.06);border:1px solid rgba(168,85,247,0.08);padding:0.4rem 1.2rem;border-radius:999px;margin-bottom:2rem;font-weight:400}
+        .judul{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,10vw,4.8rem);font-weight:400;letter-spacing:0.04em;color:#fff;line-height:1.1;margin-bottom:0.2rem}
+        .judul span{display:block;font-size:clamp(1rem,3vw,1.4rem);font-weight:300;color:#b8a8cc;letter-spacing:0.2em;margin-top:0.2rem;font-family:'Inter',sans-serif}
+        .divider-line{width:60px;height:1.5px;background:linear-gradient(to right,transparent,rgba(168,85,247,0.2),transparent);margin:1.2rem auto}
+        .ajakan{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,3.5vw,1.5rem);font-weight:300;font-style:italic;color:#c8b8d8;line-height:1.6;margin-bottom:2rem;letter-spacing:0.02em}
+        .btn-wrap{display:inline-block;position:relative;margin-bottom:2.5rem}
+        .btn-kado{display:inline-flex;align-items:center;gap:0.7rem;padding:1rem 2.8rem;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:500;letter-spacing:0.04em;color:#faf0ff;background:linear-gradient(135deg,#8b5cf6,#a855f7,#db2777);border:none;cursor:pointer;text-decoration:none;position:relative;overflow:hidden;transition:all 0.4s cubic-bezier(0.2,0.8,0.2,1);box-shadow:0 4px 25px rgba(168,85,247,0.25),0 0 40px rgba(236,72,153,0.08)}
+        .btn-kado::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#a78bfa,#c084fc,#f472b6);opacity:0;transition:opacity 0.4s ease}
+        .btn-kado:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 8px 40px rgba(168,85,247,0.35),0 0 60px rgba(236,72,153,0.12)}
+        .btn-kado:hover::before{opacity:1}
+        .btn-kado:active{transform:scale(0.95)}
+        .btn-kado span{position:relative;z-index:1}
+        .btn-kado .icon{position:relative;z-index:1;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+        .btn-kado .icon svg{width:18px;height:18px;stroke-width:1.8}
+        .footer-celebration{font-family:'Cormorant Garamond',serif;font-size:clamp(0.85rem,2.5vw,1.1rem);font-weight:300;color:#7c5a8a;letter-spacing:0.06em;margin-top:0.5rem;opacity:0.7;transition:opacity 0.6s ease;animation:footerPulse 4s ease-in-out infinite alternate}
+        .footer-celebration span{display:inline-block;background:linear-gradient(135deg,#8b5cf6,#db2777);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:400}
+        @keyframes footerPulse{0%{opacity:0.4}50%{opacity:0.9}100%{opacity:0.5}}
+
+        .celeb-particle{position:fixed;border-radius:50%;pointer-events:none;z-index:0;background:rgba(168,85,247,0.15);animation:particleFloat linear infinite}
+        @keyframes particleFloat{0%{transform:translateY(0) translateX(0) scale(1);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100vh) translateX(var(--drift)) scale(0.3);opacity:0}}
 
         @media(max-height:680px){
             .candle-stage{height:68px;margin-bottom:.9rem}
@@ -171,15 +215,25 @@
             .toast-time{font-size:.75rem;margin-bottom:3px}.toast-msg{font-size:.6rem}
             .toast[data-type="days"]{top:10%}.toast[data-type="hours"]{top:16%}.toast[data-type="minutes"]{top:22%}.toast[data-type="seconds"]{top:28%}
         }
+        @media(max-width:480px){
+            .btn-kado{padding:0.85rem 2rem;font-size:0.9rem}
+            .btn-kado .icon svg{width:16px;height:16px}
+            .date-badge{font-size:0.6rem;padding:0.3rem 1rem}
+            .judul{font-size:clamp(2.2rem,10vw,3.5rem)}
+        }
         @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
     </style>
 </head>
 <body>
 
+    <!-- ===== BACKGROUND ===== -->
     <div class="bg-layer"><div class="bg-gradient"></div><div class="bg-noise"></div><div class="bg-orb orb-1"></div><div class="bg-orb orb-2"></div><div class="bg-orb orb-3"></div></div>
     <div class="snow-layer" id="snowLayer"></div>
 
-    <div class="main" id="mainArea">
+    <!-- ============================================================ -->
+    <!-- ===== COUNTDOWN MODE ===== -->
+    <!-- ============================================================ -->
+    <div id="countdownMode">
         <div class="candle-stage" id="candleStage">
             <div class="candle-group" id="candleGroup">
                 <div class="candle-unit">
@@ -222,300 +276,452 @@
         <div class="date-hint" id="dateHint">1574 for Iroh</div>
     </div>
 
-    <div class="bottom-line">
+    <!-- ============================================================ -->
+    <!-- ===== CELEBRATION MODE ===== -->
+    <!-- ============================================================ -->
+    <div id="celebrationMode">
+        <div class="date-badge">✦ 26 Juli 2026 ✦</div>
+        <h1 class="judul">Untukmu<span>Dari Abang</span></h1>
+        <div class="divider-line"></div>
+        <p class="ajakan">Sudah waktunya merayakan<br />sesuatu yang indah</p>
+        <div class="btn-wrap">
+            <a href="#" class="btn-kado" id="btnKado" target="_blank">
+                <span class="icon" id="btnIcon"></span>
+                <span>Lihat Kadonya</span>
+            </a>
+        </div>
+        <div class="footer-celebration">You Are my <span>1574</span></div>
+    </div>
+
+    <!-- ===== BOTTOM LINE (hanya di countdown mode) ===== -->
+    <div class="bottom-line" id="bottomLine">
         <div class="divider-row"><div class="ln"></div><div class="dot" id="footerDot"></div><div class="ln"></div></div>
         <p class="footer-text" id="footerText">dibuat untuk seseorang yang spesial</p>
     </div>
 
     <div class="toast-area" id="toastArea"></div>
 
+    <!-- ============================================================ -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <!-- ============================================================ -->
     <script>
-        /* ═══════ SALJU ═══════ */
-        const snowBox=document.getElementById('snowLayer');
-        const snowflakes=[];
-        (function(){
-            for(let i=0;i<50;i++){
-                const el=document.createElement('div');el.className='snowflake';
-                const sz=2+Math.random()*5,isPetal=Math.random()>.6;
-                const colors=['rgba(6,182,212,.45)','rgba(34,211,238,.35)','rgba(244,114,182,.4)','rgba(251,191,36,.35)','rgba(52,211,153,.35)','rgba(255,255,255,.25)'];
-                const c=colors[Math.floor(Math.random()*colors.length)];
-                if(isPetal){el.style.width=(sz*1.2)+'px';el.style.height=(sz*1.8)+'px';el.style.borderRadius='50% 0 50% 50%';el.style.background=`linear-gradient(135deg,${c},transparent)`}
-                else{el.style.width=sz+'px';el.style.height=sz+'px';el.style.background=c;el.style.boxShadow=`0 0 ${sz*2}px ${c}`}
-                el.style.left=Math.random()*100+'%';
-                el.style.animationDuration=(7+Math.random()*10)+'s';
-                el.style.animationDelay=(Math.random()*12)+'s';
-                el.style.setProperty('--dr',(Math.random()*80-40)+'px');
-                el.style.setProperty('--sp',(Math.random()*720-360)+'deg');
-                el.style.setProperty('--es',''+(.2+Math.random()*.3));
-                el.style.setProperty('--po',''+(.3+Math.random()*.4));
-                snowBox.appendChild(el);
-                snowflakes.push({el,baseLeft:parseFloat(el.style.left)});
-            }
-        })();
+        /* ================================================================
+           MODE SWITCHER
+           ================================================================ */
+        const now = new Date();
+        const target = new Date('2026-07-26T00:00:00');
+        const isCelebration = now >= target;
 
-        function pushSnow(x,y){
-            snowflakes.forEach(s=>{
-                const r=s.el.getBoundingClientRect();
-                const sx=r.left+r.width/2,sy=r.top+r.height/2;
-                const dx=sx-x,dy=sy-y,dist=Math.sqrt(dx*dx+dy*dy);
-                if(dist<120){const f=(120-dist)/120;const nl=Math.max(0,Math.min(100,s.baseLeft+(dx/dist)*f*25/3));s.el.style.left=nl+'%';setTimeout(()=>{s.el.style.left=s.baseLeft+'%'},900)}
+        const countdownEl = document.getElementById('countdownMode');
+        const celebrationEl = document.getElementById('celebrationMode');
+        const bottomLine = document.getElementById('bottomLine');
+        const snowLayer = document.getElementById('snowLayer');
+
+        if (isCelebration) {
+            // ===== CELEBRATION MODE =====
+            countdownEl.style.display = 'none';
+            celebrationEl.classList.add('active');
+            if (bottomLine) bottomLine.style.display = 'none';
+            if (snowLayer) snowLayer.style.display = 'none';
+
+            lucide.createIcons();
+            const iconContainer = document.getElementById('btnIcon');
+            if (iconContainer) {
+                iconContainer.innerHTML = `<i data-lucide="gift" class="w-4 h-4"></i>`;
+                lucide.createIcons();
+            }
+
+            // Particle celebration
+            (function() {
+                const colors = ['rgba(168,85,247,0.12)', 'rgba(236,72,153,0.10)', 'rgba(251,191,36,0.08)',
+                    'rgba(139,92,246,0.10)'
+                ];
+                for (let i = 0; i < 25; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'celeb-particle';
+                    const size = 3 + Math.random() * 8;
+                    p.style.width = size + 'px';
+                    p.style.height = size + 'px';
+                    p.style.left = Math.random() * 100 + '%';
+                    p.style.top = (80 + Math.random() * 20) + '%';
+                    p.style.setProperty('--drift', (Math.random() * 120 - 60) + 'px');
+                    p.style.animationDuration = (12 + Math.random() * 20) + 's';
+                    p.style.animationDelay = (Math.random() * 15) + 's';
+                    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    document.body.appendChild(p);
+                }
+            })();
+
+            document.getElementById('btnKado').addEventListener('click', function(e) {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => { this.style.transform = ''; }, 200);
+            });
+
+            console.log('✦ 26 Juli 2026 — Selamat! ✦');
+
+        } else {
+            // ===== COUNTDOWN MODE =====
+            // Jalankan semua fungsi countdown
+            initSnow();
+            initCountdown();
+            initSpark();
+            initToast();
+            initCandle();
+            initComingSoon();
+            initDoubleTap();
+
+            console.log('✦ Countdown menuju 26 Juli 2026 · 1574 for Iroh');
+        }
+
+        /* ================================================================
+           FUNGSI COUNTDOWN
+           ================================================================ */
+        function initSnow() {
+            const snowBox = document.getElementById('snowLayer');
+            if (!snowBox) return;
+            const snowflakes = [];
+            for (let i = 0; i < 50; i++) {
+                const el = document.createElement('div');
+                el.className = 'snowflake';
+                const sz = 2 + Math.random() * 5,
+                    isPetal = Math.random() > .6;
+                const colors = ['rgba(6,182,212,.45)', 'rgba(34,211,238,.35)', 'rgba(244,114,182,.4)', 'rgba(251,191,36,.35)',
+                    'rgba(52,211,153,.35)', 'rgba(255,255,255,.25)'
+                ];
+                const c = colors[Math.floor(Math.random() * colors.length)];
+                if (isPetal) {
+                    el.style.width = (sz * 1.2) + 'px';
+                    el.style.height = (sz * 1.8) + 'px';
+                    el.style.borderRadius = '50% 0 50% 50%';
+                    el.style.background = `linear-gradient(135deg,${c},transparent)`;
+                } else {
+                    el.style.width = sz + 'px';
+                    el.style.height = sz + 'px';
+                    el.style.background = c;
+                    el.style.boxShadow = `0 0 ${sz*2}px ${c}`;
+                }
+                el.style.left = Math.random() * 100 + '%';
+                el.style.animationDuration = (7 + Math.random() * 10) + 's';
+                el.style.animationDelay = (Math.random() * 12) + 's';
+                el.style.setProperty('--dr', (Math.random() * 80 - 40) + 'px');
+                el.style.setProperty('--sp', (Math.random() * 720 - 360) + 'deg');
+                el.style.setProperty('--es', '' + (.2 + Math.random() * .3));
+                el.style.setProperty('--po', '' + (.3 + Math.random() * .4));
+                snowBox.appendChild(el);
+                snowflakes.push({ el, baseLeft: parseFloat(el.style.left) });
+            }
+
+            window.pushSnow = function(x, y) {
+                snowflakes.forEach(s => {
+                    const r = s.el.getBoundingClientRect();
+                    const sx = r.left + r.width / 2,
+                        sy = r.top + r.height / 2;
+                    const dx = sx - x,
+                        dy = sy - y,
+                        dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        const f = (120 - dist) / 120;
+                        const nl = Math.max(0, Math.min(100, s.baseLeft + (dx / dist) * f * 25 / 3));
+                        s.el.style.left = nl + '%';
+                        setTimeout(() => { s.el.style.left = s.baseLeft + '%'; }, 900);
+                    }
+                });
+            };
+        }
+
+        function initCountdown() {
+            const TARGET = new Date('2026-07-26T00:00:00').getTime();
+            const START = new Date('2026-01-01T00:00:00').getTime();
+            const TOTAL_SPAN = TARGET - START;
+
+            const els = {
+                d: document.getElementById('vD'),
+                h: document.getElementById('vH'),
+                m: document.getElementById('vM'),
+                s: document.getElementById('vS')
+            };
+            const pFill = document.getElementById('pFill');
+            const pText = document.getElementById('pText');
+            const comingTitle = document.getElementById('comingTitle');
+            let prev = { d: '', h: '', m: '', s: '' };
+            let curDays = 0,
+                curHours = 0,
+                curMins = 0,
+                curSecs = 0;
+
+            function pad(n) { return n < 10 ? '0' + n : '' + n }
+
+            function flip(el, val, key) {
+                if (prev[key] !== val) {
+                    el.classList.add('flip');
+                    setTimeout(() => { el.textContent = val;
+                        el.classList.remove('flip'); }, 120);
+                    prev[key] = val;
+                }
+            }
+
+            function tick() {
+                const now = Date.now();
+                const diff = TARGET - now;
+
+                if (diff <= 0) {
+                    els.d.textContent = '00';
+                    els.h.textContent = '00';
+                    els.m.textContent = '00';
+                    els.s.textContent = '00';
+                    pFill.style.width = '100%';
+                    pText.textContent = '100.000000% — HARI INI TELAH TIBA! ✨';
+                    return;
+                }
+
+                let d = diff;
+                const days = Math.floor(d / 864e5);
+                d -= days * 864e5;
+                const hrs = Math.floor(d / 36e5);
+                d -= hrs * 36e5;
+                const mins = Math.floor(d / 6e4);
+                d -= mins * 6e4;
+                const secs = Math.floor(d / 1e3);
+
+                curDays = days;
+                curHours = hrs;
+                curMins = mins;
+                curSecs = secs;
+
+                flip(els.d, pad(days), 'd');
+                flip(els.h, pad(hrs), 'h');
+                flip(els.m, pad(mins), 'm');
+                flip(els.s, pad(secs), 's');
+
+                const elapsed = now - START;
+                const pct = Math.max(0, Math.min(100, (elapsed / TOTAL_SPAN) * 100));
+                pFill.style.width = pct.toFixed(4) + '%';
+                pText.textContent = pct.toFixed(6) + '% menuju 26 Juli 2026';
+
+                if (secs % 2 === 0) {
+                    comingTitle.classList.add('pulse');
+                } else {
+                    comingTitle.classList.remove('pulse');
+                }
+
+                setTimeout(tick, 1000 - (Date.now() % 1000));
+            }
+            tick();
+
+            window.formatFull = function() {
+                const parts = [];
+                if (curDays > 0) parts.push(curDays + ' hari');
+                parts.push(curHours + ' jam');
+                parts.push(curMins + ' menit');
+                parts.push(curSecs + ' detik');
+                return parts.join(' ');
+            };
+        }
+
+        function initSpark() {
+            const sparkC = ['#22d3ee', '#06b6d4', '#34d399', '#f472b6', '#fbbf24', '#fb7185', '#67e8f9', '#6ee7b7', '#fcd34d'];
+
+            window.sparks = function(x, y, count = 12) {
+                for (let i = 0; i < count; i++) {
+                    const s = document.createElement('div');
+                    s.className = 'spark';
+                    const sz = 3 + Math.random() * 7,
+                        ang = Math.random() * 360,
+                        dist = 30 + Math.random() * 65;
+                    const c = sparkC[Math.floor(Math.random() * sparkC.length)];
+                    s.style.cssText =
+                        `left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 ${sz*3}px ${c};--sx:${Math.cos(ang*Math.PI/180)*dist}px;--sy:${Math.sin(ang*Math.PI/180)*dist}px`;
+                    document.body.appendChild(s);
+                    setTimeout(() => s.remove(), 700);
+                }
+            };
+
+            document.getElementById('countdownMode').addEventListener('pointerdown', function(e) {
+                const target = e.target;
+                const isInteractive = target.closest('.cd-cell') ||
+                    target.closest('.candle-stage') ||
+                    target.closest('.coming-soon') ||
+                    target.closest('.toast');
+                if (!isInteractive) {
+                    sparks(e.clientX, e.clientY, 16);
+                }
             });
         }
 
-        /* ═══════ COUNTDOWN + PROGRESS REAL-TIME ═══════ */
-        const TARGET = new Date('2026-07-26T00:00:00').getTime();
-        const START = new Date('2026-01-01T00:00:00').getTime();
-        const TOTAL_SPAN = TARGET - START;
+        function initToast() {
+            const toastArea = document.getElementById('toastArea');
+            let toastTimer = null;
+            let activeToast = null;
 
-        const els = {
-            d: document.getElementById('vD'),
-            h: document.getElementById('vH'),
-            m: document.getElementById('vM'),
-            s: document.getElementById('vS')
-        };
-        const pFill = document.getElementById('pFill');
-        const pText = document.getElementById('pText');
-        const comingTitle = document.getElementById('comingTitle');
-        let prev = {d:'', h:'', m:'', s:''};
-        let curDays=0, curHours=0, curMins=0, curSecs=0;
+            const dayMsgs = [
+                t => `Masih <strong>${t}</strong>. Setiap hari adalah langkah lebih dekat.`,
+                t => `Tunggu <strong>${t}</strong>... Banyak hal indah bisa terjadi.`,
+                t => `<strong>${t}</strong> — terasa lama, tapi waktu berlalu cepat.`,
+                t => `Hitung mundur: <strong>${t}</strong>. Sabar itu indah.`,
+            ];
 
-        function pad(n){return n<10?'0'+n:''+n}
-        function flip(el,val,key){
-            if(prev[key]!==val){
-                el.classList.add('flip');
-                setTimeout(()=>{el.textContent=val;el.classList.remove('flip')},120);
-                prev[key]=val;
-            }
-        }
+            const hourMsgs = [
+                t => `Waktu tersisa: <strong>${t}</strong>. Makin dekat ke tujuan.`,
+                t => `Masih <strong>${t}</strong>. Setiap jam berharga.`,
+                t => `Tinggal <strong>${t}</strong>. Waktu tidak menunggu.`,
+            ];
 
-        function tick(){
-            const now = Date.now();
-            const diff = TARGET - now;
+            const minMsgs = [
+                t => `Waktu tersisa: <strong>${t}</strong>. Detik-detik terakhir mendebarkan.`,
+                t => `Masih <strong>${t}</strong>. Pegang napas... sesuatu indah mendekat.`,
+                t => `Tinggal <strong>${t}</strong>. Hati pasti berdebar.`,
+            ];
 
-            if(diff <= 0){
-                els.d.textContent='00';els.h.textContent='00';
-                els.m.textContent='00';els.s.textContent='00';
-                pFill.style.width='100%';
-                pText.textContent='100.000000% — HARI INI TELAH TIBA! ✨';
-                return;
-            }
+            const secMsgs = [
+                t => `Waktu tersisa: <strong>${t}</strong>. Ini dia...`,
+                t => `Masih <strong>${t}</strong>. Kamu bisa merasakannya?`,
+                t => `Tinggal <strong>${t}</strong>. Satu... dua... tiga... hampir sampai.`,
+            ];
 
-            let d=diff;
-            const days=Math.floor(d/864e5); d-=days*864e5;
-            const hrs=Math.floor(d/36e5); d-=hrs*36e5;
-            const mins=Math.floor(d/6e4); d-=mins*6e4;
-            const secs=Math.floor(d/1e3);
+            let dI = 0,
+                hI = 0,
+                mI = 0,
+                sI = 0;
 
-            curDays=days; curHours=hrs; curMins=mins; curSecs=secs;
+            function getDayMsg() { const t = window.formatFull();
+                const m = dayMsgs[dI % dayMsgs.length];
+                dI++; return { time: t, msg: m(t) } }
 
-            flip(els.d, pad(days), 'd');
-            flip(els.h, pad(hrs), 'h');
-            flip(els.m, pad(mins), 'm');
-            flip(els.s, pad(secs), 's');
+            function getHourMsg() { const t = window.formatFull();
+                const m = hourMsgs[hI % hourMsgs.length];
+                hI++; return { time: t, msg: m(t) } }
 
-            // PROGRESS REAL-TIME
-            const elapsed = now - START;
-            const pct = Math.max(0, Math.min(100, (elapsed / TOTAL_SPAN) * 100));
-            pFill.style.width = pct.toFixed(4) + '%';
-            pText.textContent = pct.toFixed(6) + '% menuju 26 Juli 2026';
+            function getMinMsg() { const t = window.formatFull();
+                const m = minMsgs[mI % minMsgs.length];
+                mI++; return { time: t, msg: m(t) } }
 
-            // DETAKAN "Coming Soon" MENGIKUTI DETIK
-            if(secs % 2 === 0){
-                comingTitle.classList.add('pulse');
-            } else {
-                comingTitle.classList.remove('pulse');
-            }
+            function getSecMsg() { const t = window.formatFull();
+                const m = secMsgs[sI % secMsgs.length];
+                sI++; return { time: t, msg: m(t) } }
 
-            setTimeout(tick, 1000 - (Date.now() % 1000));
-        }
-        tick();
+            window.showToast = function(type, timeStr, msg) {
+                if (activeToast) {
+                    activeToast.classList.remove('show');
+                    setTimeout(() => {
+                        if (activeToast && activeToast.parentNode) activeToast.remove();
+                        if (activeToast === t) activeToast = null;
+                    }, 200);
+                }
+                clearTimeout(toastTimer);
 
-        /* ═══════ FORMAT WAKTU LENGKAP ═══════ */
-        function formatFull(){
-            const parts=[];
-            if(curDays>0) parts.push(curDays+' hari');
-            parts.push(curHours+' jam');
-            parts.push(curMins+' menit');
-            parts.push(curSecs+' detik');
-            return parts.join(' ');
-        }
-
-        /* ═══════ SPARK ═══════ */
-        const sparkC=['#22d3ee','#06b6d4','#34d399','#f472b6','#fbbf24','#fb7185','#67e8f9','#6ee7b7','#fcd34d'];
-        function sparks(x,y,count=12){
-            for(let i=0;i<count;i++){
-                const s=document.createElement('div');s.className='spark';
-                const sz=3+Math.random()*7,ang=Math.random()*360,dist=30+Math.random()*65;
-                const c=sparkC[Math.floor(Math.random()*sparkC.length)];
-                s.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 ${sz*3}px ${c};--sx:${Math.cos(ang*Math.PI/180)*dist}px;--sy:${Math.sin(ang*Math.PI/180)*dist}px`;
-                document.body.appendChild(s);setTimeout(()=>s.remove(),700);
-            }
-        }
-
-        /* ═══════ SPARKLE DI AREA KOSONG ═══════ */
-        document.getElementById('mainArea').addEventListener('pointerdown', function(e) {
-            const target = e.target;
-            const isInteractive = target.closest('.cd-cell') || 
-                                 target.closest('.candle-stage') || 
-                                 target.closest('.coming-soon') ||
-                                 target.closest('.toast');
-            if (!isInteractive) {
-                sparks(e.clientX, e.clientY, 16);
-            }
-        });
-
-        /* ═══════ TOAST — 2 DETIK AUTO HILANG ═══════ */
-        const toastArea = document.getElementById('toastArea');
-        let toastTimer = null;
-        let activeToast = null;
-
-        function showToast(type, timeStr, msg) {
-            // Hapus toast sebelumnya jika ada
-            if (activeToast) {
-                activeToast.classList.remove('show');
-                setTimeout(() => {
-                    if (activeToast && activeToast.parentNode) activeToast.remove();
-                    if (activeToast === t) activeToast = null;
-                }, 200);
-            }
-            clearTimeout(toastTimer);
-
-            const t = document.createElement('div');
-            t.className = 'toast';
-            t.dataset.type = type;
-            t.innerHTML = `
+                const t = document.createElement('div');
+                t.className = 'toast';
+                t.dataset.type = type;
+                t.innerHTML = `
                 <div class="toast-accent"></div>
                 <span class="toast-time">${timeStr}</span>
                 <div class="toast-msg">${msg}</div>
             `;
 
-            toastArea.appendChild(t);
-            activeToast = t;
+                toastArea.appendChild(t);
+                activeToast = t;
 
-            requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
-                    t.classList.add('show');
+                    requestAnimationFrame(() => {
+                        t.classList.add('show');
+                    });
+                });
+
+                toastTimer = setTimeout(() => {
+                    t.classList.remove('show');
+                    setTimeout(() => {
+                        if (t.parentNode) t.remove();
+                        if (activeToast === t) activeToast = null;
+                    }, 250);
+                }, 2000);
+            };
+
+            document.querySelectorAll('.cd-cell').forEach(cell => {
+                cell.addEventListener('pointerdown', function(e) {
+                    e.stopPropagation();
+                    this.classList.remove('burst');
+                    void this.offsetWidth;
+                    this.classList.add('burst');
+
+                    const x = e.clientX || window.innerWidth / 2;
+                    const y = e.clientY || window.innerHeight / 2;
+                    sparks(x, y, 10);
+                    pushSnow(x, y);
+
+                    const type = this.dataset.type;
+                    let r;
+                    if (type === 'days') r = getDayMsg();
+                    else if (type === 'hours') r = getHourMsg();
+                    else if (type === 'minutes') r = getMinMsg();
+                    else r = getSecMsg();
+
+                    showToast(type, r.time, r.msg);
                 });
             });
-
-            // ═══ AUTO HILANG SETELAH 2 DETIK ═══
-            toastTimer = setTimeout(() => {
-                t.classList.remove('show');
-                setTimeout(() => {
-                    if (t.parentNode) t.remove();
-                    if (activeToast === t) activeToast = null;
-                }, 250);
-            }, 2000); // <—— 2 DETIK
         }
 
-        /* ═══════ PESAN PER TIPE ═══════ */
-        const dayMsgs=[
-            t=>`Masih <strong>${t}</strong>. Setiap hari adalah langkah lebih dekat.`,
-            t=>`Tunggu <strong>${t}</strong>... Banyak hal indah bisa terjadi.`,
-            t=>`<strong>${t}</strong> — terasa lama, tapi waktu berlalu cepat.`,
-            t=>`Hitung mundur: <strong>${t}</strong>. Sabar itu indah.`,
-        ];
-
-        const hourMsgs=[
-            t=>`Waktu tersisa: <strong>${t}</strong>. Makin dekat ke tujuan.`,
-            t=>`Masih <strong>${t}</strong>. Setiap jam berharga.`,
-            t=>`Tinggal <strong>${t}</strong>. Waktu tidak menunggu.`,
-        ];
-
-        const minMsgs=[
-            t=>`Waktu tersisa: <strong>${t}</strong>. Detik-detik terakhir mendebarkan.`,
-            t=>`Masih <strong>${t}</strong>. Pegang napas... sesuatu indah mendekat.`,
-            t=>`Tinggal <strong>${t}</strong>. Hati pasti berdebar.`,
-        ];
-
-        const secMsgs=[
-            t=>`Waktu tersisa: <strong>${t}</strong>. Ini dia...`,
-            t=>`Masih <strong>${t}</strong>. Kamu bisa merasakannya?`,
-            t=>`Tinggal <strong>${t}</strong>. Satu... dua... tiga... hampir sampai.`,
-        ];
-
-        let dI=0,hI=0,mI=0,sI=0;
-
-        function getDayMsg(){const t=formatFull();const m=dayMsgs[dI%dayMsgs.length];dI++;return{time:t,msg:m(t)}}
-        function getHourMsg(){const t=formatFull();const m=hourMsgs[hI%hourMsgs.length];hI++;return{time:t,msg:m(t)}}
-        function getMinMsg(){const t=formatFull();const m=minMsgs[mI%minMsgs.length];mI++;return{time:t,msg:m(t)}}
-        function getSecMsg(){const t=formatFull();const m=secMsgs[sI%secMsgs.length];sI++;return{time:t,msg:m(t)}}
-
-        /* ═══════ CELL CLICK ═══════ */
-        document.querySelectorAll('.cd-cell').forEach(cell=>{
-            cell.addEventListener('pointerdown',function(e){
+        function initCandle() {
+            const candleStage = document.getElementById('candleStage');
+            const candleGroup = document.getElementById('candleGroup');
+            let candleHold = null;
+            candleStage.addEventListener('pointerdown', function(e) {
                 e.stopPropagation();
-                this.classList.remove('burst');void this.offsetWidth;this.classList.add('burst');
-                
-                const x=e.clientX||window.innerWidth/2;
-                const y=e.clientY||window.innerHeight/2;
-                sparks(x,y,10);
-                pushSnow(x,y);
-
-                const type=this.dataset.type;
-                let r;
-                if(type==='days') r=getDayMsg();
-                else if(type==='hours') r=getHourMsg();
-                else if(type==='minutes') r=getMinMsg();
-                else r=getSecMsg();
-
-                showToast(type,r.time,r.msg);
+                this.classList.add('active');
+                pushSnow(e.clientX, e.clientY);
+                sparks(e.clientX, e.clientY, 6);
+                const r = this.getBoundingClientRect();
+                candleHold = setTimeout(() => { sparks(r.left + r.width / 2, r.top + r.height / 2, 25); }, 600);
             });
-        });
+            candleStage.addEventListener('pointerup', function() { clearTimeout(candleHold);
+                this.classList.remove('active'); });
+            candleStage.addEventListener('pointerleave', function() { clearTimeout(candleHold);
+                this.classList.remove('active');
+                candleGroup.style.transform = 'rotateY(0) rotateX(0)'; });
+            candleStage.addEventListener('pointermove', function(e) {
+                const r = this.getBoundingClientRect();
+                const dx = (e.clientX - r.left - r.width / 2) / r.width,
+                    dy = (e.clientY - r.top - r.height / 2) / r.height;
+                candleGroup.style.transform = `rotateY(${dx*8}deg) rotateX(${-dy*6}deg)`;
+                pushSnow(e.clientX, e.clientY);
+            });
+        }
 
-        /* ═══════ LILIN ═══════ */
-        const candleStage=document.getElementById('candleStage');
-        const candleGroup=document.getElementById('candleGroup');
-        let candleHold=null;
-        candleStage.addEventListener('pointerdown',function(e){
-            e.stopPropagation();
-            this.classList.add('active');
-            pushSnow(e.clientX,e.clientY);
-            sparks(e.clientX,e.clientY,6);
-            const r=this.getBoundingClientRect();
-            candleHold=setTimeout(()=>{sparks(r.left+r.width/2,r.top+r.height/2,25)},600);
-        });
-        candleStage.addEventListener('pointerup',function(){clearTimeout(candleHold);this.classList.remove('active')});
-        candleStage.addEventListener('pointerleave',function(){clearTimeout(candleHold);this.classList.remove('active');candleGroup.style.transform='rotateY(0) rotateX(0)'});
-        candleStage.addEventListener('pointermove',function(e){
-            const r=this.getBoundingClientRect();
-            const dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;
-            candleGroup.style.transform=`rotateY(${dx*8}deg) rotateX(${-dy*6}deg)`;
-            pushSnow(e.clientX,e.clientY);
-        });
+        function initComingSoon() {
+            const comingSoon = document.getElementById('comingSoon');
+            const hiddenMsg = document.getElementById('hiddenMsg');
+            const dateHint = document.getElementById('dateHint');
+            const footerText = document.getElementById('footerText');
+            const footerDot = document.getElementById('footerDot');
+            const messages = ['sabar ya, waktunya hampir tiba...', 'ada sesuatu yang sudah disiapkan khusus untukmu',
+                'setiap detik mendekat, setiap hari berharga', '26 Juli 2026 — sebuah hari yang ditunggu',
+                'yang terbaik memang layak ditunggu'
+            ];
+            let msgIdx = 0,
+                tapCount = 0;
+            comingSoon.addEventListener('pointerdown', function(e) {
+                e.stopPropagation();
+                tapCount++;
+                sparks(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 8);
+                if (tapCount >= 2) {
+                    hiddenMsg.querySelector('span').textContent = messages[msgIdx];
+                    hiddenMsg.classList.add('show');
+                    dateHint.classList.add('glow');
+                    footerText.classList.add('bright');
+                    footerDot.style.background = 'rgba(251,113,133,.5)';
+                    footerDot.style.boxShadow = '0 0 8px rgba(251,113,133,.4)';
+                    msgIdx = (msgIdx + 1) % messages.length;
+                }
+            });
+        }
 
-        /* ═══════ COMING SOON TAP ═══════ */
-        const comingSoon=document.getElementById('comingSoon');
-        const hiddenMsg=document.getElementById('hiddenMsg');
-        const dateHint=document.getElementById('dateHint');
-        const footerText=document.getElementById('footerText');
-        const footerDot=document.getElementById('footerDot');
-        const messages=['sabar ya, waktunya hampir tiba...','ada sesuatu yang sudah disiapkan khusus untukmu','setiap detik mendekat, setiap hari berharga','26 Juli 2026 — sebuah hari yang ditunggu','yang terbaik memang layak ditunggu'];
-        let msgIdx=0,tapCount=0;
-        comingSoon.addEventListener('pointerdown',function(e){
-            e.stopPropagation();
-            tapCount++;
-            sparks(e.clientX||window.innerWidth/2,e.clientY||window.innerHeight/2,8);
-            if(tapCount>=2){
-                hiddenMsg.querySelector('span').textContent=messages[msgIdx];
-                hiddenMsg.classList.add('show');
-                dateHint.classList.add('glow');
-                footerText.classList.add('bright');
-                footerDot.style.background='rgba(251,113,133,.5)';
-                footerDot.style.boxShadow='0 0 8px rgba(251,113,133,.4)';
-                msgIdx=(msgIdx+1)%messages.length;
-            }
-        });
-
-        /* ═══════ DOUBLE TAP ═══════ */
-        let lastTap=0;
-        document.body.addEventListener('pointerdown',function(e){
-            const now=Date.now();
-            if(now-lastTap<300){sparks(e.clientX,e.clientY,30)}
-            lastTap=now;
-        });
-
-        console.log('✦ Countdown menuju 26 Juli 2026 · 1574 for Iroh');
+        function initDoubleTap() {
+            let lastTap = 0;
+            document.body.addEventListener('pointerdown', function(e) {
+                const now = Date.now();
+                if (now - lastTap < 300) { sparks(e.clientX, e.clientY, 30); }
+                lastTap = now;
+            });
+        }
     </script>
 </body>
 </html>
